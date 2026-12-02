@@ -9,6 +9,7 @@ import usersRouter from './routes/users.js';
 import authRouter from './routes/auth.js';
 
 const app = express();
+app.set('trust proxy', 1); // trust first proxy (for rate limiting behind a reverse proxy)
 
 // Limit login attempts (skipped while tests are running)
 const loginLimiter = rateLimit({
