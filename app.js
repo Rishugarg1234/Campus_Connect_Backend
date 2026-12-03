@@ -54,13 +54,14 @@ app.get('/', (req, res) => {
   res.json({ message: 'CampusConnect API is running' });
 });
 
+app.get('/healthz', (req, res) => res.json({ status: 'ok' }));
 // Health check: is the app alive and can it reach the database?
 app.get('/health', async (req, res) => {
   await pool.query('SELECT 1');
   res.json({ status: 'ok', uptime: process.uptime() });
 });
 // Liveness: is the process up? No database call, so monitors can ping it cheaply
-app.get('/healthz', (req, res) => res.json({ status: 'ok' }));
+
 
 
 app.use('/auth/login', loginLimiter);
